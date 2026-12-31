@@ -1,0 +1,14 @@
+# Librerías y compilados
+node_modules/
+dist/
+
+# Python
+__pycache__/
+
+# Claves y configuración local
+*.keystore
+*.jks
+.env
+
+# Notas personales
+PROMPT.txt
