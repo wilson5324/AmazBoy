@@ -82,7 +82,6 @@ def cuadro(n):
     b.tubo([(610, 735), (690, 735)], 22, VERDE, 14)                                              # estribera
 
     im = im.resize((ANCHO, ALTO), Image.LANCZOS)
-    m = Image.new('L', im.size, 255); dm = ImageDraw.Draw(m); fila = Image.new('L', im.size, 255); df = ImageDraw.Draw(fila)
+    m = Image.new('L', im.size, 255); dm = ImageDraw.Draw(m)
     for x in range(10): dm.line((x, 0, x, ALTO), fill=x*25); dm.line((ANCHO-1-x, 0, ANCHO-1-x, ALTO), fill=x*25)
-    for y in range(0, ALTO, 3): df.line((0, y, ANCHO, y), fill=215)
-    r, g, v, a = im.split(); return Image.merge('RGBA', [ImageChops.multiply(c, fila) for c in (r, g, v)] + [ImageChops.multiply(a, m)])
+    r, g, v, a = im.split(); return Image.merge('RGBA', [r, g, v, ImageChops.multiply(a, m)])

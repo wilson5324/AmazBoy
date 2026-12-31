@@ -1,8 +1,9 @@
 import * as hmUI from '@zos/ui'
 import { launchApp, SYSTEM_APP_SPORT } from '@zos/router'
 import { Battery } from '@zos/sensor'
+import { LocalStorage } from '@zos/storage'
 
-const CRUCES = 1099904
+const AMAZMAPS = 1099904
 const { widget, align, data_type, show_level } = hmUI
 const NORMAL = show_level.ONLY_NORMAL
 const REPOSO = show_level.ONLY_AOD   // pantalla siempre encendida: solo la hora y la fecha
@@ -14,15 +15,35 @@ const bateria = new Battery()
 let tema = ''
 let piezas = []
 
+// Imagenes que se pueden elegir tocando el dibujo. La eleccion se guarda en el reloj
+const FIGURAS = ['moto', 'motero', 'ruta', 'casco']
+let almacen = null
+let figura = 0
+let dibujo = null
+try {
+  almacen = new LocalStorage()
+  figura = Math.max(0, FIGURAS.indexOf(almacen.getItem('figura', FIGURAS[0])))
+} catch (e) { almacen = null }   // sin memoria sigue funcionando, pero empieza siempre por la moto
+
 const img = (nombre) => `${tema}/${nombre}.png`
 const numeros = (letra) => Array.from({ length: 10 }, (_, i) => img(letra + i))
-const crear = (tipo, nivel, opciones) => piezas.push(hmUI.createWidget(tipo, { ...opciones, show_level: nivel }))
+const crear = (tipo, nivel, opciones) => {
+  const pieza = hmUI.createWidget(tipo, { ...opciones, show_level: nivel })
+  piezas.push(pieza)
+  return pieza
+}
 const hora = (letra) => ({
   hour_startX: 112, hour_startY: 137, hour_array: numeros(letra), hour_zero: 1, hour_space: 0, hour_align: align.LEFT,
   minute_startX: 112, minute_startY: 235, minute_array: numeros(letra), minute_zero: 1, minute_space: 0, minute_align: align.LEFT, minute_follow: 0,
 })
 
-// La animacion no admite cambiar de imagenes: al pasar de nivel se vuelve a dibujar todo
+function otraFigura() {
+  figura = (figura + 1) % FIGURAS.length
+  dibujo.setProperty(hmUI.prop.MORE, { src: img(FIGURAS[figura]) })
+  try { if (almacen) almacen.setItem('figura', FIGURAS[figura]) } catch (e) {}
+}
+
+// Al pasar de nivel se vuelve a dibujar todo con el otro color
 function revisar() {
   const nuevo = temaDe(bateria.getCurrent())
   if (nuevo === tema) return
@@ -61,19 +82,17 @@ function dibujar() {
   crear(widget.TEXT_IMG, NORMAL, { x: 296, y: 350, w: 60, h: 24, type: data_type.BATTERY, font_array: p, h_space: 0, align_h: align.RIGHT })
   crear(widget.IMG_LEVEL, NORMAL, { x: 172, y: 352, w: 104, h: 18, image_array: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => img('b' + i)), image_length: 10, type: data_type.BATTERY })
 
-  // La moto rueda siempre que la pantalla esta encendida; en reposo no se dibuja
-  crear(widget.IMG_ANIM, NORMAL, {
-    x: 256, y: 128, anim_path: `${tema}/anim`, anim_prefix: 'moto', anim_ext: 'png',
-    anim_fps: 15, anim_size: 16, repeat_count: 0, anim_repeat: true, anim_status: hmUI.anim_status.START, display_on_restart: true,
-  })
+  // Imagen fija, para no gastar bateria
+  dibujo = crear(widget.IMG, NORMAL, { x: 256, y: 128, w: 190, h: 172, src: img(FIGURAS[figura]) })
+  dibujo.addEventListener(hmUI.event.CLICK_UP, otraFigura)
 
   crear(widget.BUTTON, NORMAL, {
     x: 152, y: 36, w: 176, h: 50, text: '', normal_src: img('entrenar0'), press_src: img('entrenar1'),
     click_func: () => launchApp({ appId: SYSTEM_APP_SPORT, native: true }),
   })
   crear(widget.BUTTON, NORMAL, {
-    x: 142, y: 388, w: 196, h: 48, text: '', normal_src: img('cruces0'), press_src: img('cruces1'),
-    click_func: () => launchApp({ appId: CRUCES, url: 'page/index', params: '' }),
+    x: 142, y: 388, w: 196, h: 48, text: '', normal_src: img('mapas0'), press_src: img('mapas1'),
+    click_func: () => launchApp({ appId: AMAZMAPS, url: 'page/index', params: '' }),
   })
 }
 
