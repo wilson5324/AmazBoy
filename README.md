@@ -2,11 +2,11 @@
 
 Carátula retro para el **Amazfit Active Max**, con estilo inspirado en Fallout y arte original.
 
-![Vista previa de las cuatro imágenes, los cuatro colores y la pantalla siempre encendida](imagenes/vista_previa.png)
+![Vista previa con varios climas, los cuatro colores y la pantalla siempre encendida](imagenes/vista_previa.png)
 
-Muestra la hora, la fecha, la temperatura, el pulso, la batería y una imagen que puedes elegir, con un filtro de pantalla antigua (CRT). Los colores cambian con la batería: verde, amarillo, naranja y rojo. En la pantalla siempre encendida solo quedan la hora y la fecha.
+Muestra la hora, la fecha, el pulso, la batería y el clima de tu ciudad (temperatura actual, máxima, mínima y estado del cielo), con un filtro de pantalla antigua (CRT). Los colores cambian con la batería: verde, amarillo, naranja y rojo. En la pantalla siempre encendida solo quedan la hora y la fecha.
 
-- **Toca la imagen** para cambiarla: moto, motero saludando, motero en ruta o casco. El reloj recuerda la última.
+- La ciudad y el clima son los que la app Zepp envía al reloj.
 - **ENTRENAR** abre la app de entrenamiento del reloj.
 - **AMAZMAPS** abre la app AmazMaps, que debe estar instalada en el reloj.
 
@@ -15,7 +15,7 @@ Muestra la hora, la fecha, la temperatura, el pulso, la batería y una imagen qu
 | Ruta | Contenido |
 | --- | --- |
 | `codigo/` | Código, imágenes y programas que las dibujan |
-| `imagenes/` | Cómo se ve; `version-0.5.0/` guarda la versión animada |
+| `imagenes/` | Cómo se ve; `version-0.5.0/` guarda la versión con la moto animada |
 | `instaladores/` | Respaldo de los paquetes compilados (`.zab`), con la 0.5.0 animada; no se abren en el teléfono ni en el reloj |
 
 ## Requisitos
@@ -55,4 +55,4 @@ node herramientas/previa.mjs salida.json
 python herramientas/previa.py salida.json previa.png
 ```
 
-El primero vuelve a crear las imágenes. Los otros dos simulan la bajada de la batería y el cambio de imagen, y guardan una vista previa en PNG; `previa.py` también actualiza el icono.
+El primero vuelve a crear las imágenes. Los otros dos simulan la bajada de la batería y los distintos climas, y guardan una vista previa en PNG; `previa.py` también actualiza el icono.

@@ -1,7 +1,7 @@
 import json, sys, os
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 ent, sal = sys.argv[1:3]; A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'default.r')
-F = json.load(open(ent)); V = dict(WEATHER_CURRENT='18', HEART='76')
+F = json.load(open(ent)); V = dict(WEATHER_CURRENT='18', WEATHER_HIGH='21', WEATHER_LOW='9', HEART='76')
 def img(n): return Image.open(os.path.join(A, n)).convert('RGBA')
 def cara(nivel, carga=86, L=None):
     L = L or F[str(carga)]; V['BATTERY'] = str(carga)
@@ -12,6 +12,10 @@ def cara(nivel, carga=86, L=None):
         if w['show_level'] != nivel: continue
         t = w['t']
         if t == 'IMG': o.alpha_composite(img(w['src']), (w['x'], w['y']))
+        elif t == 'TEXT':                                   # letra parecida a la del reloj
+            f = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', w['text_size']); s = w['text']
+            while f.getlength(s) > w['w']: s = s.rstrip('…')[:-1] + '…'
+            ImageDraw.Draw(o).text((w['x'], w['y'] + w['h']/2), s, font=f, fill='#%06x' % w['color'], anchor='lm')
         elif t == 'IMG_TIME':
             for k, v in (('hour', '10'), ('minute', '08'), ('second', '26')):
                 if k+'_startX' in w: num(v, w[k+'_startX'], w[k+'_startY'], w[k+'_array'])
@@ -30,5 +34,5 @@ C = (86, 55, 35, 12)
 o = Image.new('RGB', (1960, 1476), (70, 70, 70))
 for k, c in enumerate(C):
     for fila, nivel in enumerate(('ONLY_NORMAL', 'ONLY_AOD')): o.paste(cara(nivel, c).convert('RGB'), (k*492 + 2, fila*492 + 498))
-for k, L in enumerate(F['figuras']): o.paste(cara('ONLY_NORMAL', 86, L).convert('RGB'), (k*492 + 2, 6))
+for k, L in enumerate(F['climas']): o.paste(cara('ONLY_NORMAL', 86, L).convert('RGB'), (k*492 + 2, 6))
 o.save(sal)

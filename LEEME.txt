@@ -13,6 +13,6 @@ INSTALAR EN EL RELOJ
   4. Ejecuta:  npx zeus preview -t "Amazfit Active Max"
   5. Escanea el QR con la app Zepp, con el modo de desarrollador activo.
 
-Toca la imagen de la carátula para cambiarla. El reloj recuerda la última.
+La ciudad y el clima son los que la app Zepp envía al reloj.
 El botón AMAZMAPS necesita la app AmazMaps instalada en el reloj (carpeta Cruces-Moto).
 No se incluyeron las librerías ni tu sesión de Zepp: se descargan o se inician en el PC nuevo.

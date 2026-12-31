@@ -2,11 +2,11 @@
   "configVersion": "v3",
   "app": {
     "appId": 1099905, "appName": "Moto Term", "appType": "watchface",
-    "version": { "code": 6, "name": "0.6.0" },
+    "version": { "code": 7, "name": "0.7.0" },
     "icon": "icon.png", "vender": "prueba",
-    "description": "Caratula de terminal retro con moto"
+    "description": "Caratula de terminal retro con clima y pulso"
   },
-  "permissions": ["data:user.hd.heart_rate", "data:os.device.info", "device:os.local_storage"],
+  "permissions": ["data:user.hd.heart_rate", "data:os.device.info"],
   "runtime": { "apiVersion": { "compatible": "3.6", "target": "4.2", "minVersion": "3.6" } },
   "targets": {
     "default": {
