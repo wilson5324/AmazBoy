@@ -2,20 +2,21 @@
 
 Carátula retro para el **Amazfit Active Max**, con estilo inspirado en Fallout y arte original.
 
-![Vista previa en los cuatro colores](imagenes/vista_previa.png)
+![Vista previa con varios climas, los cuatro colores y la pantalla siempre encendida](imagenes/vista_previa.png)
 
-Muestra la hora, la fecha, la temperatura, el pulso, la batería y una moto animada. Los colores cambian con la batería: verde, amarillo, naranja y rojo. En la pantalla siempre encendida solo quedan la hora y la fecha.
+Muestra la hora, la fecha, el pulso, la batería y el clima de tu ciudad (temperatura actual, máxima, mínima y estado del cielo), con un filtro de pantalla antigua (CRT). Los colores cambian con la batería: verde, amarillo, naranja y rojo. En la pantalla siempre encendida solo quedan la hora y la fecha.
 
+- La ciudad y el clima son los que la app Zepp envía al reloj.
 - **ENTRENAR** abre la app de entrenamiento del reloj.
-- **VER CRUCES** abre la app Cruces, que debe estar instalada en el reloj.
+- **AMAZMAPS** abre la app AmazMaps, que debe estar instalada en el reloj.
 
 ## Carpetas
 
 | Ruta | Contenido |
 | --- | --- |
 | `codigo/` | Código, imágenes y programas que las dibujan |
-| `imagenes/` | Cómo se ve, fija y animada |
-| `instaladores/` | Respaldo del paquete compilado (`.zab`); no se abre en el teléfono ni en el reloj |
+| `imagenes/` | Cómo se ve; `version-0.5.0/` guarda la versión con la moto animada |
+| `instaladores/` | Respaldo de los paquetes compilados (`.zab`), con la 0.5.0 animada; no se abren en el teléfono ni en el reloj |
 
 ## Requisitos
 
@@ -54,4 +55,4 @@ node herramientas/previa.mjs salida.json
 python herramientas/previa.py salida.json previa.png
 ```
 
-El primero vuelve a crear las imágenes. Los otros dos simulan la bajada de la batería y guardan una vista previa en PNG y GIF; `previa.py` también actualiza el icono.
+El primero vuelve a crear las imágenes. Los otros dos simulan la bajada de la batería y los distintos climas, y guardan una vista previa en PNG; `previa.py` también actualiza el icono.

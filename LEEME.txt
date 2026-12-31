@@ -3,7 +3,7 @@ MOTO TERM: carátula retro para el Amazfit Active Max, con estilo inspirado en F
 QUÉ HAY AQUÍ
   PROMPT.txt     Contexto y requisitos para continuarla con un asistente en otro PC.
   codigo         Código, imágenes y programas que las dibujan.
-  imagenes       Cómo se ve, fija y animada.
+  imagenes       Cómo se ve. En version-0.5.0 está la versión animada.
   instaladores   Respaldo del paquete compilado (.zab). No se abre en el teléfono ni en el reloj.
 
 INSTALAR EN EL RELOJ
@@ -13,5 +13,6 @@ INSTALAR EN EL RELOJ
   4. Ejecuta:  npx zeus preview -t "Amazfit Active Max"
   5. Escanea el QR con la app Zepp, con el modo de desarrollador activo.
 
-El botón VER CRUCES necesita la app Cruces instalada en el reloj (carpeta Cruces-Moto).
+La ciudad y el clima son los que la app Zepp envía al reloj.
+El botón AMAZMAPS necesita la app AmazMaps instalada en el reloj (carpeta Cruces-Moto).
 No se incluyeron las librerías ni tu sesión de Zepp: se descargan o se inician en el PC nuevo.
