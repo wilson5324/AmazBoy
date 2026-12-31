@@ -1,4 +1,4 @@
-# Moto Term
+# AmazBoy
 
 Carátula retro para el **Amazfit Active Max**, con estilo inspirado en Fallout y arte original.
 
