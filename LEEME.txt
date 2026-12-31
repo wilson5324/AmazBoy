@@ -1,4 +1,4 @@
-MOTO TERM: carátula retro para el Amazfit Active Max, con estilo inspirado en Fallout y arte original
+AMAZBOY: carátula retro para el Amazfit Active Max, con estilo inspirado en Fallout y arte original
 
 QUÉ HAY AQUÍ
   PROMPT.txt     Contexto y requisitos para continuarla con un asistente en otro PC.
